@@ -1,0 +1,18 @@
+:host{
+    font-family: var(--font-bogle);
+}
+
+.main-content{
+    display: flex;
+    flex:70%;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+    gap: 10px;
+    font-weight: lighter;
+
+    width:50% ;
+    margin: auto;
+    
+}
+

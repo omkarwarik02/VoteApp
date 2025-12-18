@@ -1,0 +1,34 @@
+:host {
+  font-family: var(--font-bogle);
+  font-family: var(--font-DM-Serif);
+}
+
+
+.navbar{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color:#9CC6DB;
+    height: 60px;
+    border-radius: 2px;
+    font-size:larger;
+    font-weight: 800;
+    font-family: var(--font-DM-Serif);
+    font-style:italic;
+    position: fixed;
+    width: 100%;
+    top:0;
+    cursor: pointer;
+    
+    
+}
+.nav-left{
+margin-left:1rem;
+
+}
+.nav-right{
+    display: flex;
+    gap: 20px;
+    margin-right:1rem ;
+    
+}

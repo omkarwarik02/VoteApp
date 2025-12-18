@@ -1,0 +1,61 @@
+<form class="form" [formGroup]="pollForm" (ngSubmit)="submit()">
+
+  <!-- Question -->
+  <mat-form-field appearance="outline" class="qtn-input">
+    <mat-label>Question</mat-label>
+    <input matInput formControlName="question" />
+    @if (question?.invalid && question?.touched) {
+      <mat-error>Question is required</mat-error>
+    }
+  </mat-form-field>
+
+  <!-- Options -->
+  <div formArrayName="options" class="options">
+    @for (opt of options.controls; track $index) {
+      <div class="option-row">
+        <mat-form-field appearance="outline" class="option-input">
+          <mat-label>Option {{ $index + 1 }}</mat-label>
+          <input matInput [formControlName]="$index" />
+          @if (opt.invalid && opt.touched) {
+            <mat-error>Option cannot be empty</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          type="button"
+          (click)="removeOptions($index)"
+          *ngIf="options.length > 2"
+        >
+          ❌
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- Add Option -->
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="addOption()"
+    [disabled]="options.length >= 6"
+  >
+    ➕ Add Option
+  </button>
+
+  <!-- Settings -->
+  <mat-checkbox formControlName="allowMultiple">
+    Allow multiple votes
+  </mat-checkbox>
+
+  <!-- Submit -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    [disabled]="pollForm.invalid || creating()"
+  >
+    {{ creating() ? 'Creating...' : 'Create Poll' }}
+  </button>
+
+</form>

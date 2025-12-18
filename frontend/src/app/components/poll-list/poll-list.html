@@ -1,0 +1,67 @@
+<div class="loading">
+  @if (loading()) {
+    <mat-spinner></mat-spinner>
+  }
+</div>
+
+<div class="error">
+  @if (error()) {
+    <p style="color:red">{{ error() }}</p>
+  }
+</div>
+
+<mat-card class="content">
+  <div class="container">
+    <div class="poll-list">
+
+      @if (!loading() && polls().length > 0) {
+        <div>
+          @for (poll of polls(); track poll._id) {
+            <div class="poll-card">
+
+              <mat-card-title>{{ poll.question }}</mat-card-title>
+
+              <div class="options">
+                @for (opt of poll.options; track opt._id) {
+
+                  <mat-checkbox
+                    [checked]="isSelected(poll._id, opt._id)"
+                    [disabled]="hasVoted(poll._id)"
+                    (change)="onOptionChange(poll._id, opt._id, $event.checked)"
+                  >
+                    {{ opt.text }}
+                  </mat-checkbox>
+
+                  <span class="percentage">
+                    {{ getPercentage(opt, poll) }}%
+                  </span>
+
+                  <mat-progress-bar
+                    mode="determinate"
+                    [value]="getPercentage(opt, poll)">
+                  </mat-progress-bar>
+
+                }
+              </div>
+
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="vote(poll._id)"
+                [disabled]="
+                  loading() ||
+                  hasVoted(poll._id) ||
+                  !selectedOptions.get(poll._id)?.size
+                "
+              >
+                {{ hasVoted(poll._id) ? 'Voted' : 'Vote' }}
+              </button>
+
+            </div>
+          }
+        </div>
+      }
+
+    </div>
+  </div>
+</mat-card>
